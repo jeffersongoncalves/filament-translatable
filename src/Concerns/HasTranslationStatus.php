@@ -3,6 +3,7 @@
 namespace JeffersonGoncalves\FilamentTranslatable\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
+use JeffersonGoncalves\FilamentTranslatable\FilamentTranslatablePlugin;
 
 trait HasTranslationStatus
 {
@@ -108,7 +109,7 @@ trait HasTranslationStatus
             return $this->getTranslatableLocales();
         }
 
-        /** @var \JeffersonGoncalves\FilamentTranslatable\FilamentTranslatablePlugin $plugin */
+        /** @var FilamentTranslatablePlugin $plugin */
         $plugin = filament('filament-translatable');
 
         return $plugin->getDefaultLocales();
