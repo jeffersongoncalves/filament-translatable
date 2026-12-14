@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Database\Eloquent\Model;
 use JeffersonGoncalves\FilamentTranslatable\FilamentTranslatableContentDriver;
 use JeffersonGoncalves\FilamentTranslatable\Tests\Fixtures\Models\Post;
 
@@ -14,7 +15,7 @@ it('detects translatable attributes', function () {
 it('returns false for non-translatable model', function () {
     $driver = new FilamentTranslatableContentDriver('en');
 
-    expect($driver->isAttributeTranslatable(\Illuminate\Database\Eloquent\Model::class, 'name'))->toBeFalse();
+    expect($driver->isAttributeTranslatable(Model::class, 'name'))->toBeFalse();
 });
 
 it('creates a record with translations', function () {
@@ -96,7 +97,7 @@ it('gets record attributes for active locale', function () {
 
     $driver = new FilamentTranslatableContentDriver('pt_BR');
 
-    $attributes = $driver->getRecordAttributesToArray($record);
+    $attributes = $driver->recordAttributesToArray($record);
 
     expect($attributes['title'])->toBe('Portugues')
         ->and($attributes['content'])->toBe('Conteudo')

@@ -3,6 +3,7 @@
 namespace JeffersonGoncalves\FilamentTranslatable\Concerns;
 
 use Filament\Resources\Pages\EditRecord;
+use JeffersonGoncalves\FilamentTranslatable\FilamentTranslatablePlugin;
 
 /**
  * Unified translatable trait that auto-detects the page type.
@@ -46,7 +47,7 @@ trait InteractsWithTranslations
             return static::getResource()::getTranslatableLocales();
         }
 
-        /** @var \JeffersonGoncalves\FilamentTranslatable\FilamentTranslatablePlugin $plugin */
+        /** @var FilamentTranslatablePlugin $plugin */
         $plugin = filament('filament-translatable');
 
         return $plugin->getDefaultLocales();
