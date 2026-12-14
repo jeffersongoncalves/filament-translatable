@@ -75,7 +75,17 @@ class FilamentTranslatableContentDriver implements TranslatableContentDriver
         return $record;
     }
 
+    /**
+     * Filament 5 contract name; Filament 6 renamed it to recordAttributesToArray().
+     *
+     * @return array<string, mixed>
+     */
     public function getRecordAttributesToArray(Model $record): array
+    {
+        return $this->recordAttributesToArray($record);
+    }
+
+    public function recordAttributesToArray(Model $record): array
     {
         $attributes = $record->attributesToArray();
 

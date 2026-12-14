@@ -10,6 +10,9 @@ parameters:
     reportUnmatchedIgnoredErrors: false
 
     ignoreErrors:
+        # A trait library: the traits are used by applications, never by the package itself.
+        -
+            identifier: trait.unused
         -
             identifier: missingType.iterableValue
         -
